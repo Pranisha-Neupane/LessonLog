@@ -82,47 +82,6 @@ git push -u origin main
 `db.sqlite3` and `.env` are already in `.gitignore`, so your local data and secrets
 won't be uploaded.
 
----
-
-## 3) Host it free on Vercel (with a free Postgres database)
-
-> **Important:** Vercel can't store a SQLite file (its disk resets on every request),
-> so your live site needs a real database. **Neon** gives you a free Postgres database
-> that works perfectly. You set it up once.
-
-### Step 3a — Create a free Postgres database (Neon)
-
-1. Go to **https://neon.tech** and sign up (free).
-2. Create a new project. Neon shows you a **connection string** that looks like:
-   `postgresql://user:password@ep-xxxx.region.aws.neon.tech/dbname?sslmode=require`
-3. Copy that whole string — you'll paste it into Vercel as `DATABASE_URL`.
-
-### Step 3b — Deploy on Vercel
-
-1. Go to **https://vercel.com**, sign up, and click **Add New → Project**.
-2. Import your GitHub repo.
-3. Before deploying, open **Environment Variables** and add these four:
-
-   | Name | Value |
-   |------|-------|
-   | `DATABASE_URL` | the Neon connection string from step 3a |
-   | `SECRET_KEY` | a long random string (e.g. from https://djecrety.ir) |
-   | `DEBUG` | `False` |
-   | `ALLOWED_HOSTS` | your Vercel URL, e.g. `your-project.vercel.app` |
-   | `CSRF_TRUSTED_ORIGINS` | `https://your-project.vercel.app` |
-
-   > You won't know the exact URL until after the first deploy. Deploy once, copy the
-   > URL Vercel gives you, then add `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` and
-   > redeploy. `.vercel.app` is already trusted, so the first deploy will still work.
-
-4. Click **Deploy**. The build runs `collectstatic` and `migrate` automatically,
-   so your Neon database gets all its tables on the first deploy.
-5. Open your live URL → **Create an account** → you're live. 🎉
-
-Every time you `git push`, Vercel redeploys automatically.
-
----
-
 ## Easier alternative — PythonAnywhere (free, keeps SQLite)
 
 If the Postgres step feels like too much, **PythonAnywhere** runs Django with SQLite
